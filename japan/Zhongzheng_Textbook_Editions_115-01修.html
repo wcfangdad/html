@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>115 學年度教科書選用版本｜中正國小</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: #192f3b;
+    background: #f2f6f6;
+    line-height: 1.5;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  main { max-width: 72rem; margin: auto; padding: clamp(.625rem, 3vw, 2rem); }
+
+  header {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: 1rem;
+    background: linear-gradient(115deg, #193c49, #13635f);
+    color: #fff;
+  }
+
+  .school { margin: 0 0 .4rem; color: #d4f0eb; font-size: .95rem; }
+  h1 { margin: 0; font-size: clamp(1.35rem, 4.2vw, 2.2rem); line-height: 1.3; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .8rem;
+    margin: 1rem 0 .75rem;
+  }
+
+  label { font-weight: 650; }
+  select {
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: .42rem .7rem;
+    border: 1px solid #7b999a;
+    border-radius: .5rem;
+    background: #fff;
+    color: #154743;
+    font: inherit;
+  }
+
+  :focus-visible { outline: 3px solid #267e77; outline-offset: 2px; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: .75rem;
+    border: 1px solid #bccdcd;
+    border-radius: .85rem;
+    background: #fff;
+  }
+
+  table { width: 100%; min-width: 42rem; border-spacing: 0; text-align: center; }
+  table.single-grade { min-width: 0; }
+  th, td { padding: .64rem .45rem; border-bottom: 1px solid #dce6e5; }
+  thead th { background: #e0eeec; color: #163f3e; }
+  thead th:first-child { text-align: left; }
+  th:first-child { padding-inline-start: .85rem; }
+  tbody th { background: #eef5f4; text-align: left; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: #f7fafa; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  th + th, td { border-inline-start: 1px solid #dce6e5; }
+  .highlight { color: #ab2633; font-weight: 700; }
+  .series { display: block; font-size: .875rem; color: #435d63; }
+  .empty, .note { color: #4b636a; }
+  .note { margin: .55rem 0 0; font-size: .875rem; }
+
+  @media (max-width: 43rem) {
+    table:not(.single-grade) th:first-child { position: sticky; left: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="school">澎湖縣馬公市中正國民小學</p>
+    <h1 id="title">115 學年度教科書選用版本</h1>
+  </header>
+  <div class="controls" id="controls" hidden>
+    <label for="grade">選擇年級</label>
+    <select id="grade" aria-controls="textbooks">
+      <option value="all">全部年級</option>
+      <option value="1">一年級</option>
+      <option value="2">二年級</option>
+      <option value="3">三年級</option>
+      <option value="4">四年級</option>
+      <option value="5">五年級</option>
+      <option value="6">六年級</option>
+    </select>
+  </div>
+  <div class="table-wrap" id="table-wrap" role="region" aria-labelledby="title" tabindex="0">
+    <table id="textbooks" aria-labelledby="title" aria-describedby="note">
+      <thead>
+        <tr>
+          <th scope="col">科目</th>
+          <th scope="col" data-grade="1">一年級</th>
+          <th scope="col" data-grade="2">二年級</th>
+          <th scope="col" data-grade="3">三年級</th>
+          <th scope="col" data-grade="4">四年級</th>
+          <th scope="col" data-grade="5">五年級</th>
+          <th scope="col" data-grade="6">六年級</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">國語</th>
+          <td data-grade="1">康軒</td>
+          <td data-grade="2">康軒</td>
+          <td data-grade="3">康軒</td>
+          <td data-grade="4">康軒</td>
+          <td data-grade="5">康軒</td>
+          <td data-grade="6"><span class="highlight">南一</span></td>
+        </tr>
+        <tr>
+          <th scope="row">閩南語</th>
+          <td data-grade="1"><span class="highlight">康軒</span></td>
+          <td data-grade="2">縣編版</td>
+          <td data-grade="3"><span class="highlight">康軒</span></td>
+          <td data-grade="4">縣編版</td>
+          <td data-grade="5">縣編版</td>
+          <td data-grade="6">縣編版</td>
+        </tr>
+        <tr>
+          <th scope="row">英語</th>
+          <td data-grade="1"><span class="highlight">翰林</span><span class="series" lang="en">Hooray</span></td>
+          <td data-grade="2">康軒<span class="series" lang="en">Bravo ABC</span></td>
+          <td data-grade="3">康軒<span class="series" lang="en">Wonder World</span></td>
+          <td data-grade="4">康軒<span class="series" lang="en">Wonder World</span></td>
+          <td data-grade="5">康軒<span class="series" lang="en">Wonder World</span></td>
+          <td data-grade="6">康軒<span class="series" lang="en">Wonder World</span></td>
+        </tr>
+        <tr>
+          <th scope="row">數學</th>
+          <td data-grade="1">康軒</td>
+          <td data-grade="2">康軒</td>
+          <td data-grade="3">康軒</td>
+          <td data-grade="4">康軒</td>
+          <td data-grade="5">康軒</td>
+          <td data-grade="6"><span class="highlight">南一</span></td>
+        </tr>
+        <tr>
+          <th scope="row">生活</th>
+          <td data-grade="1">康軒</td>
+          <td data-grade="2">康軒</td>
+          <td data-grade="3" class="empty">—</td>
+          <td data-grade="4" class="empty">—</td>
+          <td data-grade="5" class="empty">—</td>
+          <td data-grade="6" class="empty">—</td>
+        </tr>
+        <tr>
+          <th scope="row">自然科學</th>
+          <td data-grade="1" class="empty">—</td>
+          <td data-grade="2" class="empty">—</td>
+          <td data-grade="3">康軒</td>
+          <td data-grade="4">康軒</td>
+          <td data-grade="5">康軒</td>
+          <td data-grade="6">康軒</td>
+        </tr>
+        <tr>
+          <th scope="row">社會</th>
+          <td data-grade="1" class="empty">—</td>
+          <td data-grade="2" class="empty">—</td>
+          <td data-grade="3">康軒</td>
+          <td data-grade="4">康軒</td>
+          <td data-grade="5">康軒</td>
+          <td data-grade="6">康軒</td>
+        </tr>
+        <tr>
+          <th scope="row">藝術與人文</th>
+          <td data-grade="1" class="empty">—</td>
+          <td data-grade="2" class="empty">—</td>
+          <td data-grade="3">康軒</td>
+          <td data-grade="4">康軒</td>
+          <td data-grade="5">康軒</td>
+          <td data-grade="6">康軒</td>
+        </tr>
+        <tr>
+          <th scope="row">健康與體育</th>
+          <td data-grade="1">康軒</td>
+          <td data-grade="2">康軒</td>
+          <td data-grade="3">康軒</td>
+          <td data-grade="4">康軒</td>
+          <td data-grade="5">康軒</td>
+          <td data-grade="6">康軒</td>
+        </tr>
+        <tr>
+          <th scope="row">綜合活動</th>
+          <td data-grade="1" class="empty">—</td>
+          <td data-grade="2" class="empty">—</td>
+          <td data-grade="3">康軒</td>
+          <td data-grade="4">康軒</td>
+          <td data-grade="5">康軒</td>
+          <td data-grade="6">康軒</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" id="note">「—」沿用原表記號，表示該欄未列版本。</p>
+</main>
+<script>
+  (() => {
+    const controls = document.getElementById('controls');
+    const grade = document.getElementById('grade');
+    const table = document.getElementById('textbooks');
+    const tableWrap = document.getElementById('table-wrap');
+    const columns = table.querySelectorAll('[data-grade]');
+
+    function showSelectedGrade() {
+      const showAll = grade.value === 'all';
+      for (const cell of columns) {
+        cell.hidden = !showAll && cell.dataset.grade !== grade.value;
+      }
+      table.classList.toggle('single-grade', !showAll);
+      tableWrap.scrollLeft = 0;
+    }
+
+    if (window.matchMedia('(max-width: 43rem)').matches && grade.value === 'all') {
+      grade.value = '1';
+    }
+    grade.addEventListener('change', showSelectedGrade);
+    showSelectedGrade();
+    controls.hidden = false;
+  })();
+</script>
+</body>
+</html>
