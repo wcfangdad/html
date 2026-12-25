@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>預算科目查詢｜澎湖縣地方教育發展基金</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      color: #213541;
+      background: #fff;
+      font: 1rem/1.55 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    main { width: 100%; }
+    header {
+      padding: clamp(.9rem, 3vw, 1.8rem);
+      border-top: .25rem solid #dfa958;
+      background: linear-gradient(120deg, #18394e, #206365);
+      color: #fff;
+    }
+    header p { margin: 0; color: #def0ee; }
+    h1 { margin: .2rem 0 0; font-size: clamp(1.3rem, 4vw, 2.15rem); }
+    .note {
+      margin: 0;
+      padding: .65rem .8rem;
+      border-bottom: 1px solid #e9dbb3;
+      background: #fff8e6;
+      color: #4f3d22;
+    }
+    .filters {
+      display: grid;
+      gap: .3rem;
+      padding: .65rem .8rem;
+      background: #edf5f5;
+    }
+    label { font-weight: 450; }
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: .45rem .55rem;
+      border: 1px solid #8facb2;
+      border-radius: .35rem;
+      background: #fff;
+      color: #213541;
+      font: inherit;
+    }
+    input:focus-visible { outline: 2px solid #186a72; outline-offset: 2px; }
+    .result, .empty { margin: 0; color: #405963; }
+    .result { font-size: .9rem; }
+    .empty { padding: .75rem .8rem; }
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    col.code { width: clamp(6rem, 23%, 10rem); }
+    th, td {
+      padding: .52rem .55rem;
+      border-bottom: 1px solid #d9e6e6;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    thead th { background: #234e59; color: #fff; }
+    tbody th { color: #185765; font-variant-numeric: tabular-nums; }
+    tbody tr:nth-child(even) { background: #f3f8f8; }
+    tbody tr.highlight { background: #fff2c9; }
+    .accent { color: #a02d3a; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>澎湖縣地方教育發展基金</p>
+      <h1 id="title">補助各國民中小學經費子目代號表</h1>
+      <p>資料版本 <time datetime="2026-08-16">115 年 8 月 16 日</time></p>
+    </header>
+    <p class="note">備註：本表為本府補助各校各項計畫，請確實依科目代號分別編列於各校應付代收款─子目內，本府補助各校午餐經費及學生代收代辦費除外。</p>
+    <div class="filters" id="filters" hidden>
+      <label for="query">搜尋子目代號或補助計畫名稱</label>
+      <input id="query" type="search" placeholder="例如 500095、英語、閱讀">
+      <p class="result" id="result" role="status"></p>
+    </div>
+    <table id="budget" aria-labelledby="title">
+      <colgroup><col class="code"><col></colgroup>
+      <thead><tr><th scope="col">子目代號</th><th scope="col">補助計畫名稱</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">500001</th><td>公私立幼兒園輔導計畫經費</td></tr>
+        <tr><th scope="row">500002</th><td>各公立托兒所改制幼兒園相關人事經費</td></tr>
+        <tr><th scope="row">500003</th><td>學校辦理推動幼兒園親職教育經費</td></tr>
+        <tr><th scope="row">500004</th><td>補助幼兒園辦理活動經費</td></tr>
+        <tr><th scope="row">500005</th><td>補助公立幼兒園試辦國民幼兒班改善教學環境經費</td></tr>
+        <tr><th scope="row">500006</th><td>補助公立幼兒園辦理課後留園服務經費</td></tr>
+        <tr><th scope="row">500007</th><td>補助公私立幼兒園推動本土語言教學經費</td></tr>
+        <tr><th scope="row">500008</th><td class="accent">補助公立幼兒園教保員人事經費</td></tr>
+        <tr><th scope="row">500009</th><td>補助離島地區國民教育幼兒班教學巡迴輔導員人事經費</td></tr>
+        <tr><th scope="row">500010</th><td>補助公立幼兒園廚工人事經費</td></tr>
+        <tr><th scope="row">500011</th><td>辦理原住民就學補助、中低收入家庭幼童托教補助及推動5歲幼兒免學費教育計畫就學補助</td></tr>
+        <tr><th scope="row">500012</th><td>補助公私立幼兒園教保費</td></tr>
+        <tr><th scope="row">500013</th><td>低收入戶兒童就讀公私立幼兒園托育津貼</td></tr>
+        <tr><th scope="row">500014</th><td>辦理特教專業知能研習經費</td></tr>
+        <tr><th scope="row">500015</th><td>辦理特殊教育(身心障礙類優先)各項活動</td></tr>
+        <tr><th scope="row">500016</th><td>辦理特教班教師助理員鐘點費(含保險費)</td></tr>
+        <tr><th scope="row">500017</th><td>辦理資優教育方案</td></tr>
+        <tr><th scope="row">500018</th><td>巡迴輔導教師及專業人員巡迴服務交通費</td></tr>
+        <tr><th scope="row">500019</th><td>特殊班學校交通車維護費</td></tr>
+        <tr><th scope="row">500020</th><td>身心障礙及資賦優異學生學生獎助金及交通等相關補助費</td></tr>
+        <tr><th scope="row">500021</th><td>國中小學自學進修學力鑑定考試</td></tr>
+        <tr><th scope="row">500022</th><td>辦理外籍配偶各項學習輔導活動經費</td></tr>
+        <tr><th scope="row">500023</th><td>本縣讀經文化交流推廣中心運作經費及學校辦理讀經教育推廣相關研習及比賽等活動</td></tr>
+        <tr><th scope="row">500024</th><td>成人基本教育計畫</td></tr>
+        <tr><th scope="row">500025</th><td>辦理推動高齡教育計畫</td></tr>
+        <tr><th scope="row">500026</th><td>辦理教師節表揚大會及系列活動</td></tr>
+        <tr><th scope="row">500027</th><td>辦理表揚模範兒童及系列活動</td></tr>
+        <tr><th scope="row">500028</th><td>補校開辦費及教科書籍經費</td></tr>
+        <tr><th scope="row">500029</th><td>辦理各項語文競賽活動及參加全國比賽</td></tr>
+        <tr class="highlight"><th scope="row">500030</th><td>辦理或參加全國性各項音樂舞蹈等藝術教育活動及推行全民精神建設</td></tr>
+        <tr><th scope="row">500031</th><td>辦理各項交通安全活動</td></tr>
+        <tr><th scope="row">500032</th><td>新移民學習中心經營計畫</td></tr>
+        <tr><th scope="row">500033</th><td>推動社區多功能學習中心經費</td></tr>
+        <tr><th scope="row">500034</th><td>辦理藝術才能各項活動經費</td></tr>
+        <tr><th scope="row">500035</th><td>基層運動選手訓練站</td></tr>
+        <tr><th scope="row">500036</th><td>各項體育競賽、活動及赴台參賽經費</td></tr>
+        <tr><th scope="row">500037</th><td>學校聘請運動教練鐘點費</td></tr>
+        <tr><th scope="row">500038</th><td>體育優秀學生、選手與教練獎學金及獎金</td></tr>
+        <tr><th scope="row">500039</th><td>改善師生飲用水水質與設備</td></tr>
+        <tr><th scope="row">500040</th><td>辦理健康促進計畫經費</td></tr>
+        <tr><th scope="row">500041</th><td>學校午餐廚工薪津</td></tr>
+        <tr><th scope="row">500042</th><td>役男休假交通補助</td></tr>
+        <tr><th scope="row">500043</th><td>消防安全、公共安全設備檢查維修及老舊危險校舍鑑定費用</td></tr>
+        <tr><th scope="row">500044</th><td>全民國防教育活動</td></tr>
+        <tr><th scope="row">500045</th><td>土地及建築物所有登記測量費</td></tr>
+        <tr><th scope="row">500046</th><td>國民中小學學生書籍費及採購作業費</td></tr>
+        <tr><th scope="row">500047</th><td>國中技藝教育開辦計畫、宣導、研習、觀摩及成果發表活動經費</td></tr>
+        <tr><th scope="row">500048</th><td>鄉土教學及傳統藝術教育經費</td></tr>
+        <tr><th scope="row">500049</th><td>兒童課後照顧</td></tr>
+        <tr><th scope="row">500050</th><td>夜光天使點燈專案經費</td></tr>
+        <tr><th scope="row">500051</th><td>校園災害防救教育活動</td></tr>
+        <tr><th scope="row">500052</th><td>裁併校學生就學往返租車費</td></tr>
+        <tr class="highlight"><th scope="row">500053</th><td>科學教育計畫及活動獎金</td></tr>
+        <tr><th scope="row">500054</th><td>國中應屆畢業生參加國中教育會考</td></tr>
+        <tr><th scope="row">500055</th><td>辦理友善校園相關工作計畫</td></tr>
+        <tr><th scope="row">500056</th><td>辦理校外教學活動及縣內外城鄉教育交流活動</td></tr>
+        <tr><th scope="row">500057</th><td>學校出版各科教學、教材輔導叢書及刊物</td></tr>
+        <tr><th scope="row">500058</th><td>本土教育整體推動方案</td></tr>
+        <tr><th scope="row">500059</th><td>推動閱讀及圖書館、空間改造相關經費</td></tr>
+        <tr><th scope="row">500060</th><td>城鄉交流暨冬令營、夏令營活動</td></tr>
+        <tr><th scope="row">500061</th><td>國中畢業生適性入學及十二年國教相關宣導經費</td></tr>
+        <tr><th scope="row">500062</th><td>補助國中小水電費</td></tr>
+        <tr><th scope="row">500063</th><td>辦理精進教師課堂教學能力相關計畫</td></tr>
+        <tr class="highlight"><th scope="row">500064</th><td>辦理補救教學計畫</td></tr>
+        <tr><th scope="row">500065</th><td>辦理各項專案計畫經費</td></tr>
+        <tr><th scope="row">500066</th><td>推動夏日樂學計畫</td></tr>
+        <tr><th scope="row">500067</th><td>本土語言指導員經費</td></tr>
+        <tr><th scope="row">500068</th><td>增置偏遠及小型國民中學教師員額經費</td></tr>
+        <tr class="highlight"><th scope="row">500069</th><td>外籍英語教師人事費及行政業務費</td></tr>
+        <tr><th scope="row">500070</th><td>增置國小教師人力人事費</td></tr>
+        <tr><th scope="row">500071</th><td>國小教職員工在職進修教育訓練費</td></tr>
+        <tr><th scope="row">500072</th><td>獎勵優秀學生獎學金</td></tr>
+        <tr class="highlight"><th scope="row">500073</th><td>國中小教職員洽公、受訓、進修、研習、開會等旅費</td></tr>
+        <tr><th scope="row">500074</th><td>公勳(公教)子女就學優待</td></tr>
+        <tr><th scope="row">500075</th><td>「特色學校」暨「教育111典範」經費</td></tr>
+        <tr><th scope="row">500076</th><td>改善童軍營地週邊環境及設備</td></tr>
+        <tr><th scope="row">500077</th><td>改善教學環境相關設施設備經費</td></tr>
+        <tr><th scope="row">500078</th><td>特教中心、特殊教育班及校園無障礙環境及藝術才能班設備更新</td></tr>
+        <tr><th scope="row">500079</th><td>各國中小體育器材設備及國中小運動場館設施維護費</td></tr>
+        <tr><th scope="row">500080</th><td>辦理資訊設備相關經費</td></tr>
+        <tr><th scope="row">500081</th><td>辦理身心障礙特教車汰舊換新經費</td></tr>
+        <tr><th scope="row">500082</th><td>學校廚房相關設施及設備經費</td></tr>
+        <tr><th scope="row">500083</th><td>充實健康中心設備計畫經費</td></tr>
+        <tr><th scope="row">500084</th><td>資訊教育推動細部計畫</td></tr>
+        <tr><th scope="row">500085</th><td>數位機會中心營運及數位學伴經費</td></tr>
+        <tr><th scope="row">500086</th><td>校園網路電路及環境推動學校計畫</td></tr>
+        <tr><th scope="row">500087</th><td>教育網路中心基礎維運計畫</td></tr>
+        <tr><th scope="row">500088</th><td>教師專業發展評鑑經費</td></tr>
+        <tr><th scope="row">500089</th><td>生涯發展教育</td></tr>
+        <tr><th scope="row">500090</th><td>外籍配偶子女教育輔導計畫</td></tr>
+        <tr><th scope="row">500091</th><td>辦理教育儲蓄專戶經費</td></tr>
+        <tr><th scope="row">500092</th><td>推動教育優先區計畫</td></tr>
+        <tr><th scope="row">500093</th><td>打造運動島計畫</td></tr>
+        <tr><th scope="row">500094</th><td>海洋教育資源中心相關經費</td></tr>
+        <tr class="highlight"><th scope="row" class="accent">500095</th><td class="accent">英語教學相關計畫</td></tr>
+        <tr><th scope="row">500096</th><td>藝術與人文教學深耕計畫</td></tr>
+        <tr><th scope="row">500097</th><td>清寒原住民學生助學金</td></tr>
+        <tr><th scope="row">500098</th><td>環境教育計畫</td></tr>
+        <tr><th scope="row">500099</th><td>永續校園局部改造計畫</td></tr>
+        <tr><th scope="row">500100</th><td>辦理戶外教育計畫</td></tr>
+        <tr><th scope="row">500101</th><td>辦理兒童課後照顧班服務身心障礙專班經費</td></tr>
+        <tr><th scope="row">500102</th><td>總統教育獎經費</td></tr>
+        <tr><th scope="row">500103</th><td>教學卓越獎相關經費</td></tr>
+        <tr><th scope="row">500104</th><td>營造空間美學與發展特色學校計畫</td></tr>
+        <tr><th scope="row">500105</th><td>教師研習中心計畫</td></tr>
+        <tr><th scope="row">500106</th><td>推展家庭教育實施計畫</td></tr>
+        <tr><th scope="row">500107</th><td>國中小研習相關經費</td></tr>
+        <tr><th scope="row">500108</th><td>深耕基層棒球扎根工作培訓計畫</td></tr>
+        <tr><th scope="row">500109</th><td>各國中小執行強化校園安全防護工作計畫</td></tr>
+        <tr><th scope="row">500110</th><td>運動i臺灣計畫專案經費</td></tr>
+        <tr><th scope="row">500111</th><td>國民中小學學生游泳與自救能力教學及師資培訓經費</td></tr>
+        <tr><th scope="row">500112</th><td>學產基金補助培訓具特殊專長弱勢學生計畫</td></tr>
+        <tr><th scope="row">500113</th><td>推動國小合理教師員額</td></tr>
+        <tr><th scope="row">500114</th><td>改善國民中小學教育設施計畫</td></tr>
+        <tr><th scope="row">500115</th><td>辦理水上運動各項教學及培訓、育樂營等活動</td></tr>
+        <tr><th scope="row">500116</th><td>民間企業團體捐助澎湖縣政府補助國中小學校推展棒球運動經費</td></tr>
+        <tr><th scope="row">500117</th><td>辦理特教資源中心相關經費</td></tr>
+        <tr><th scope="row">500118</th><td>辦理教師介聘甄選相關經費</td></tr>
+        <tr><th scope="row">500119</th><td>辦理本縣「整併活化校、學出競爭力」補助購置專車及僱用司機接送學童上下學所需經費</td></tr>
+        <tr><th scope="row">500120</th><td>辦理新住民語文教學活動相關計畫</td></tr>
+        <tr><th scope="row">500121</th><td>辦理改善偏遠地區國民中小學宿舍計畫經費</td></tr>
+        <tr><th scope="row">500122</th><td>辦理國中小校長會議相關經費</td></tr>
+        <tr><th scope="row">500123</th><td>補助學校進用臨時人員經費</td></tr>
+        <tr><th scope="row">500124</th><td>辦理國民中小學金融基礎教育融入教學精進推廣計畫經費</td></tr>
+        <tr><th scope="row">500125</th><td>辦理全縣及全國性體育活動、參加全國運動會、全國中等學校運動等相關經費</td></tr>
+        <tr><th scope="row">500126</th><td>樂活運動站經費</td></tr>
+        <tr><th scope="row">500127</th><td>國中小教師調整授課節數及導師費</td></tr>
+        <tr><th scope="row">500128</th><td>辦理學生網路成癮辨識經費</td></tr>
+        <tr><th scope="row">500129</th><td>辦理國民教育階段學生就學資料管理系統經費</td></tr>
+        <tr><th scope="row">500130</th><td>推動國民中小學城鄉共學夥伴學校計畫經費</td></tr>
+        <tr><th scope="row">500131</th><td>辦理體適能檢測站相關經費</td></tr>
+        <tr><th scope="row">500132</th><td>推動書法教育相關經費</td></tr>
+        <tr><th scope="row">500133</th><td>辦理活化課程與教學相關經費</td></tr>
+        <tr><th scope="row">500134</th><td>辦理校園雲端環境無線網路建置相關經費</td></tr>
+        <tr><th scope="row">500135</th><td>辦理各項交流參訪經費</td></tr>
+        <tr><th scope="row">500136</th><td>辦理品德教育推廣與深耕學校相關經費</td></tr>
+        <tr><th scope="row">500137</th><td>補助各校辦理各項運動訓練環境所需相關用品及設備經費</td></tr>
+        <tr><th scope="row">500138</th><td>補助各校老舊廁所整修經費</td></tr>
+        <tr><th scope="row">500139</th><td>偏遠地區國民中小學教學換宿試辦計畫經費</td></tr>
+        <tr><th scope="row">500140</th><td>辦理各項帆船活動相關經費</td></tr>
+        <tr><th scope="row">500141</th><td>學校校舍防水隔熱工程相關計畫經費</td></tr>
+        <tr><th scope="row">500142</th><td>學習區完全免試國中學習品質提升計畫經費</td></tr>
+        <tr><th scope="row">500143</th><td>辦理學校運動發展計畫經費</td></tr>
+        <tr><th scope="row">500144</th><td>辦理自造教育及科技中心計畫經費</td></tr>
+        <tr><th scope="row">500145</th><td>辦理美感教育計畫</td></tr>
+        <tr><th scope="row">500146</th><td>辦理社會教育各項專案活動經費</td></tr>
+        <tr><th scope="row">500147</th><td>辦理國民中學區域職業試探與體驗示範中心第1期經費</td></tr>
+        <tr><th scope="row">500148</th><td>辦理教學基地學校建置與發展計畫</td></tr>
+        <tr><th scope="row">500149</th><td>推動海洋教育相關經費</td></tr>
+        <tr><th scope="row">500150</th><td>辦理特殊教育及其他業務相關經費</td></tr>
+        <tr><th scope="row">500151</th><td>中央辦理特殊教育相關計畫及特教專案</td></tr>
+        <tr><th scope="row">500152</th><td>辦理科技教育推動計畫</td></tr>
+        <tr><th scope="row">500153</th><td>辦理各校身障用書經費</td></tr>
+        <tr><th scope="row">500154</th><td>十二年國民基本教育課程綱要前導學校協作計畫經費</td></tr>
+        <tr><th scope="row">500155</th><td>辦理防制學生藥物濫用相關計畫經費</td></tr>
+        <tr><th scope="row">500156</th><td>推動國際教育相關經費</td></tr>
+        <tr><th scope="row">500157</th><td>補助學校辦理電子保全系統相關經費</td></tr>
+        <tr><th scope="row">500158</th><td>補助學校辦理教育部國民及學前教育署補助充實行政人力經費</td></tr>
+        <tr><th scope="row">500159</th><td>補助學校赴國外參加各項競賽活動相關經費</td></tr>
+        <tr><th scope="row">500160</th><td>增設幼兒園(班)相關經費</td></tr>
+        <tr><th scope="row">500161</th><td>補助學校辦理藝術教育相關經費</td></tr>
+        <tr><th scope="row">500162</th><td>補助偏遠地區學校及非山非市學校教育相關經費</td></tr>
+        <tr><th scope="row">500163</th><td>補助學校辦理特教教師超時鐘點費</td></tr>
+        <tr><th scope="row">500164</th><td>補助學校辦理實驗教育相關經費</td></tr>
+        <tr><th scope="row">500165</th><td>補助學校辦理課程計畫相關經費</td></tr>
+        <tr><th scope="row">500166</th><td>補助學校辦理原住民族教育相關經費</td></tr>
+        <tr><th scope="row">500167</th><td>補助學校體育班及專任教練相關經費</td></tr>
+        <tr><th scope="row">500168</th><td>澎湖觀音亭管理委員會捐贈各國中小購置圖書館藏或閱讀相關設施設備經費</td></tr>
+        <tr><th scope="row">500169</th><td>補助國民中小學科技輔助相關計畫經費</td></tr>
+        <tr><th scope="row">500170</th><td>補助辦理國民中小學老舊校舍整建經費</td></tr>
+        <tr><th scope="row">500171</th><td>補助本縣國中小學校電力系統改善暨冷氣裝設計畫經費</td></tr>
+        <tr><th scope="row">500172</th><td>辦理本縣國中小設置半戶外球場計畫經費</td></tr>
+        <tr><th scope="row">500173</th><td>辦理教學訪問教師計畫經費</td></tr>
+        <tr><th scope="row">500174</th><td>辦理教保輔導團相關經費</td></tr>
+        <tr><th scope="row">500175</th><td>提升國中小自然科學領域教學設備計畫相關經費</td></tr>
+        <tr><th scope="row">500176</th><td>自願赴偏遠地區學校服務之校長及教師傷害保險之保險費用</td></tr>
+        <tr><th scope="row">500177</th><td>補助整建學校草地運動場計畫相關經費</td></tr>
+        <tr><th scope="row">500178</th><td>資優特優教師獎勵金、敬師金與各項競賽獎金及獎盃</td></tr>
+        <tr><th scope="row">500179</th><td>補助學校辦理公立國民中小學視聽教室優化計畫經費</td></tr>
+        <tr><th scope="row">500180</th><td>受嚴重特殊傳染性肺炎疫情造成部分高級中等以下學校未具本職之課後外聘社團老師紓困經費</td></tr>
+        <tr><th scope="row">500181</th><td>補助學校防疫物資經費</td></tr>
+        <tr><th scope="row">500182</th><td>補助標準本位評量相關經費</td></tr>
+        <tr><th scope="row">500183</th><td>補助兒童遊戲場相關經費</td></tr>
+        <tr><th scope="row">500184</th><td>災害復建相關經費</td></tr>
+        <tr><th scope="row">500185</th><td>補助中央廚房人力及廚房維運費用</td></tr>
+        <tr><th scope="row">500186</th><td>國民中小學媒體素養教育基地學校計畫</td></tr>
+        <tr><th scope="row">500187</th><td>國民中小學安全教育重點學校計畫經費</td></tr>
+        <tr><th scope="row">500188</th><td>補助國中小學校合理員額代理教師地域加給經費</td></tr>
+        <tr><th scope="row">500189</th><td>補助國小學童制服及文具費</td></tr>
+        <tr><th scope="row">500190</th><td>補助食農教育推廣計畫相關經費</td></tr>
+        <tr><th scope="row">500191</th><td>辦理學務輔導工作相關經費</td></tr>
+      </tbody>
+    </table>
+    <p class="empty" id="empty" hidden>找不到符合的子目代號或計畫名稱。</p>
+  </main>
+  <script>
+    (() => {
+      const table = document.getElementById('budget');
+      const query = document.getElementById('query');
+      const result = document.getElementById('result');
+      const empty = document.getElementById('empty');
+      const normalize = (value) => value.normalize('NFKC').toLowerCase();
+      const entries = Array.from(table.tBodies[0].rows, (row) => ({
+        row,
+        text: normalize(Array.from(row.cells, (cell) => cell.textContent).join(' ')),
+      }));
+
+      function filter() {
+        const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+        let count = 0;
+        for (const { row, text } of entries) {
+          const matches = terms.every((term) => text.includes(term));
+          row.hidden = !matches;
+          count += Number(matches);
+        }
+        result.textContent = `共 ${count} 筆`;
+        table.hidden = count === 0;
+        empty.hidden = count > 0;
+      }
+
+      query.addEventListener('input', filter);
+      filter();
+      document.getElementById('filters').hidden = false;
+    })();
+  </script>
+</body>
+</html>

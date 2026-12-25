@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中正國小｜115學年度上學期定期評量命題審題分配表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213454;font:16px/1.55 "Microsoft JhengHei",sans-serif;background:#f5f7fc}main{max-width:1200px;margin:auto;padding:14px}
+header{background:linear-gradient(115deg,#213e81,#6249a8);color:white;padding:18px 24px;border-radius:16px}
+h1{font-size:clamp(20px,3vw,28px);margin:4px 0 0;letter-spacing:.04em}small{font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button,input,select{font:inherit;color:inherit;border:1px solid #cbd5e7;border-radius:9px;background:white;padding:8px 14px;cursor:pointer}input{min-width:130px;flex:1;cursor:text}button[aria-pressed=true]{background:#414fa0;color:white;border-color:#414fa0}button:hover{border-color:#414fa0}
+table{width:100%;border-spacing:0;background:white;border:1px solid #d7dfed;border-radius:12px;overflow:hidden;table-layout:fixed}
+th,td{text-align:center;padding:7px 2px;border-right:1px solid #dfe5f0;border-bottom:1px solid #dfe5f0}thead{background:#e1e7f9}thead th:nth-child(-n+2){width:9%}tbody th{background:#f0f3fb}tr:first-child>th+th,tr:first-child td{color:#284b9c;background:#f6f9ff;font-weight:600}tr:nth-child(2)>th{color:#007166;background:#e6f6f2}span{display:inline-block;margin:0 4px}mark{background:#ffe18d;color:#473300;border-radius:4px}h2{font-size:18px;margin:10px 0}footer{font-size:14px;color:#536480;margin:10px 0}
+@media screen and (max-width:740px){
+main{padding:8px}header{padding:14px}small{display:block}button,select,input{padding:7px 9px}input{order:5;flex-basis:100%}
+table,tbody{display:block;border:0;background:none}thead{display:none}tbody{margin-bottom:12px;background:white;border:1px solid #dae2ef;border-radius:10px;overflow:hidden}tr{display:grid;grid-template-columns:30% 70%}tr:first-child th:first-child{grid-column:1/-1;background:#dfe6fa}td{display:flex;align-items:center;justify-content:center;position:relative;padding-left:48px;min-height:40px}td:before{content:attr(data-s);position:absolute;left:9px;color:#52617c;font-weight:400}tr:first-child td{grid-column:1/-1}tr:nth-child(2) td{grid-column:1/-1}th[scope=row]{grid-column:1/-1}td.empty{display:none}}
+@page{size:A4 landscape;margin:10mm}
+@media print{#hint,nav{display:none}main{padding:0}header{color:black;padding:0;background:none}body{background:white;font-size:11pt}h1{font-size:16pt}td,th{padding:4px 0}*{print-color-adjust:exact}}
+</style>
+<main><header><small>澎湖縣馬公市中正國民小學　115 學年度上學期</small><h1>定期評量命題審題分配表</h1></header>
+<nav><button aria-pressed="true">期中</button><button aria-pressed="false">期末</button><select aria-label="年級"><option value="">全部年級</option></select><input type="search" placeholder="搜尋教師姓名" aria-label="搜尋教師姓名"><button id="printBtn">列印</button></nav>
+<div id="hint" role="status" hidden style="padding:10px;background:#fff3cd"><span id="msg"></span> <a id="download">下載列印頁</a>，開啟後按 Ctrl＋P。</div>
+<section aria-live="polite"></section><footer>「—」表示原表未列姓名。原表日期為民國 115 年 9 月 30 日。</footer></main>
+<script>
+// 每格第一位為命題，其餘為審題。依序為國語、自然、英語、數學、社會、健康。
+const data=[
+[
+'李亭誼 陳曉雯 朱怡蒨|||陳曉雯 朱怡蒨 李亭誼',
+'郭玟琪 朱奕潔|||朱奕潔 郭玟琪',
+'蔡莉莉 林素玉 楊美珠|廖佩君 呂佳樺|劉虹麟 呂佳樺|林素玉 楊美珠 蔡莉莉|吳鳳集 蔡莉莉 林素玉',
+'陳淑真 王玉薰 劉又嘉|陳穎峯 廖佩君|劉虹麟 呂佳樺|王玉薰 劉又嘉 陳淑真|劉又嘉 王玉薰 王莉嵐',
+'呂若琪 吳佳音 呂凱勝|洪南揚 洪常明|呂佳樺 劉虹麟|吳佳音 呂若琪 呂凱勝|蘇哲毅 吳鳳集',
+'葉懿玲 吳淑芬|洪南揚 歐志酊|呂佳樺 劉虹麟|吳淑芬 林啟智|徐吉龍 蘇哲毅'
+],[
+'朱怡蒨 李亭誼 陳曉雯|||李亭誼 陳曉雯 朱怡蒨',
+'朱奕潔 郭玟琪|||郭玟琪 朱奕潔',
+'楊美珠 蔡莉莉 林素玉|呂佳樺 廖佩君|劉虹麟 呂佳樺|蔡莉莉 林素玉 楊美珠|林素玉 吳鳳集 蔡莉莉',
+'劉又嘉 王玉薰 陳淑真|陳穎峯 廖佩君|劉虹麟 呂佳樺|陳淑真 王玉薰 劉又嘉|王玉薰 劉又嘉 王莉嵐',
+'呂凱勝 呂若琪 吳佳音|洪常明 洪南揚|呂佳樺 劉虹麟|呂若琪 吳佳音 呂凱勝|吳鳳集 蘇哲毅',
+'林啟智 葉懿玲|歐志酊 洪南揚|呂佳樺 劉虹麟|葉懿玲 吳淑芬|蘇哲毅 徐吉龍'
+]]
+const subjects=['國語','自然','英語','數學','社會','健康'],grades=[...'一二三四五六'].map(x=>x+'年級')
+const sel=document.querySelector('select'),q=document.querySelector('input'),tabs=document.querySelectorAll('[aria-pressed]')
+grades.forEach(g=>sel.add(new Option(g,g)))
+let term=0
+const hint=document.getElementById('hint'), downloadLink=document.getElementById('download')
+document.getElementById('printBtn').onclick=()=>{
+ if(window.self===window.top){window.print();return}
+ const get=s=>document.querySelector(s).outerHTML
+ const page='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>命題審題分配表 '+tabs[term].textContent+'</title>'+get('style')+'<main>'+get('header')+'<nav><button onclick="window.print()">列印</button>也可按 Ctrl＋P 或 ⌘＋P</nav>'+get('section')+get('footer')+'</main><scr'+'ipt>window.addEventListener("load",()=>setTimeout(()=>window.print(),350))<\/script></html>'
+ const url=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}))
+ downloadLink.href=url
+ downloadLink.download='115上學期'+tabs[term].textContent+'命題審題分配表.html'
+ hint.hidden=false
+ let popup
+ try{popup=window.open(url,'_blank')}catch(e){}
+ document.getElementById('msg').textContent=popup?'若新分頁未顯示列印視窗，可在該頁按 Ctrl＋P，或':'若新分頁被攔截，請允許彈出式視窗，或'
+}
+function render(){
+ hint.hidden=true
+const key=q.value.trim()
+let rows=''
+data[term].forEach((line,i)=>{
+if(sel.value&&sel.value!==grades[i]||!line.includes(key))return
+const cells=line.split('|')
+rows+='<tbody>'+['命題','審題'].map((role,r)=>'<tr>'+(!r?'<th rowspan="2">'+grades[i]+'</th>':'')+'<th scope="row">'+role+'</th>'+subjects.map((s,j)=>{
+const names=(cells[j]||'').split(' ').slice(r,r?undefined:1)
+return '<td data-s="'+s+'" class="'+(cells[j]?'':'empty')+'">'+(cells[j]?names.map(n=>'<span>'+(key&&n.includes(key)?'<mark>'+n+'</mark>':n)+'</span>').join(''):'—')+'</td>'
+}).join('')+'</tr>').join('')+'</tbody>'
+})
+document.querySelector('section').innerHTML='<h2>'+tabs[term].textContent+'評量</h2>'+(rows?'<table><thead><tr>'+['年級','工作',...subjects].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>'+rows+'</table>':'查無符合的分配資料，請調整年級或姓名。')
+}
+tabs.forEach((b,i)=>b.onclick=()=>{term=i;tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));render()})
+sel.onchange=q.oninput=render
+render()
+</script></html>

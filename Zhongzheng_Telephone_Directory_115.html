@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中正國小 115 學年度班級、行政處室電話一覽表</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #203344;
+      font: 1rem/1.5 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    main { width: 100%; }
+    header {
+      padding: clamp(.85rem, 3vw, 1.8rem);
+      border-top: .25rem solid #daa961;
+      background: linear-gradient(120deg, #143551, #23667a);
+      color: #fff;
+    }
+    header p { margin: 0; color: #e0edf4; }
+    h1 {
+      margin: .18rem 0 0;
+      font-size: clamp(1.35rem, 4vw, 2.15rem);
+      line-height: 1.3;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(8rem, 24%);
+      gap: .45rem .85rem;
+      padding: .8rem;
+      background: #edf4f7;
+    }
+    label { display: block; font-weight: 650; }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      margin-top: .16rem;
+      padding: .45rem .55rem;
+      border: 1px solid #9cb6c5;
+      border-radius: .35rem;
+      color: #203344;
+      background: #fff;
+      font: inherit;
+    }
+    input:focus-visible, select:focus-visible {
+      outline: 2px solid #1d657c;
+      outline-offset: 1px;
+    }
+    .result {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: .9rem;
+      color: #395469;
+    }
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .number-col { width: 9%; }
+    .person-col { width: 22%; }
+    .phone-col { width: 25%; }
+    th, td {
+      padding: .54rem .4rem;
+      border-bottom: 1px solid #d9e5ea;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+    thead th { background: #214763; color: #fff; }
+    .section th { background: #dfeef4; color: #153f58; }
+    .entry:nth-child(odd) { background: #f5f8fa; }
+    .number { color: #476171; }
+    .phone { color: #124f68; font-weight: 650; }
+    .empty, footer { margin: 0; padding: .6rem .8rem; color: #466177; }
+    footer { font-size: .875rem; }
+    @media (max-width: 480px) {
+      .filters { grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 33%); gap: .4rem; }
+      .number-col { width: 13%; }
+      .person-col { width: 23%; }
+      .phone-col { width: 23%; }
+      th, td { padding: .48rem .2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>中正國小 ｜ 115 學年度</p>
+      <h1 id="directory-title">班級、行政處室電話一覽表</h1>
+    </header>
+    <div id="filters" class="filters" hidden>
+      <label for="query">搜尋電話
+        <input id="query" type="search" placeholder="姓名、班級、處室或分機">
+      </label>
+      <label for="category">類別
+        <select id="category">
+          <option value="">全部類別</option>
+          <option value="1">行政處室</option>
+          <option value="2">國小班級</option>
+          <option value="3">幼兒園</option>
+          <option value="4">教師與校務支援</option>
+          <option value="5">教室與場館</option>
+          <option value="6">總機與傳真</option>
+        </select>
+      </label>
+      <p id="result" class="result" role="status"></p>
+    </div>
+
+    <table id="directory" aria-labelledby="directory-title">
+      <colgroup>
+        <col class="number-col">
+        <col>
+        <col class="person-col">
+        <col class="phone-col">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">序號</th>
+          <th scope="col">職務／地點</th>
+          <th scope="col">姓名</th>
+          <th scope="col">電話</th>
+        </tr>
+      </thead>
+      <tbody data-group="1">
+        <tr class="section"><th scope="rowgroup" colspan="4">行政處室</th></tr>
+        <tr class="entry">
+          <td class="number">1</td>
+          <th scope="row">校長</th>
+          <td>張素紋</td>
+          <td class="phone">1290</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">2</td>
+          <th scope="row">教務主任</th>
+          <td>方武昌</td>
+          <td class="phone">1120<wbr>、1210</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">3</td>
+          <th scope="row">學務主任</th>
+          <td>歐志酊</td>
+          <td class="phone">1130<wbr>、2203</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">4</td>
+          <th scope="row">總務主任</th>
+          <td>項志偉</td>
+          <td class="phone">1151<wbr>、1209</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">5</td>
+          <th scope="row">輔導主任</th>
+          <td>洪常明</td>
+          <td class="phone">1240<wbr>、2204</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">6</td>
+          <th scope="row">教學組長</th>
+          <td>吳鳳集</td>
+          <td class="phone">1121<wbr>、1210</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">7</td>
+          <th scope="row">資訊組長</th>
+          <td>陳秀芳</td>
+          <td class="phone">1121<wbr>、1209</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">8</td>
+          <th scope="row">註冊組長</th>
+          <td>紀宏翰</td>
+          <td class="phone">1122</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">9</td>
+          <th scope="row">圖推教師</th>
+          <td>王莉嵐</td>
+          <td class="phone">1122<wbr>、3207</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">10</td>
+          <th scope="row">行政教師</th>
+          <td>莊雨蓁</td>
+          <td class="phone">1122<wbr>、3206</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">11</td>
+          <th scope="row">衛生組長</th>
+          <td>莊秀月</td>
+          <td class="phone">1131<wbr>、3207</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">12</td>
+          <th scope="row">訓育組長</th>
+          <td>蘇哲毅</td>
+          <td class="phone">1131<wbr>、1210</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">13</td>
+          <th scope="row">體育組長</th>
+          <td>陳順隆</td>
+          <td class="phone">1132</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">14</td>
+          <th scope="row">羽球教練</th>
+          <td>吳明修</td>
+          <td class="phone">1132</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">15</td>
+          <th scope="row">出納組長</th>
+          <td>王甄鈴</td>
+          <td class="phone">1161<wbr>、2202</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">16</td>
+          <th scope="row">事務組長</th>
+          <td>陳穎峯</td>
+          <td class="phone">1160<wbr>、2203</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">17</td>
+          <th scope="row">文書組長</th>
+          <td>林淑芬</td>
+          <td class="phone">1151</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">18</td>
+          <th scope="row">美教組長</th>
+          <td>杜雅鵑</td>
+          <td class="phone">3101<wbr>、1241</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">19</td>
+          <th scope="row">人事主任</th>
+          <td>陳玉華</td>
+          <td class="phone">1123</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">20</td>
+          <th scope="row">主計主任</th>
+          <td>陳美蓁</td>
+          <td class="phone">1206</td>
+        </tr>
+      </tbody>
+      <tbody data-group="2">
+        <tr class="section"><th scope="rowgroup" colspan="4">國小班級</th></tr>
+        <tr class="entry">
+          <td class="number">21</td>
+          <th scope="row">一年一班</th>
+          <td>李亭誼</td>
+          <td class="phone">1114</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">22</td>
+          <th scope="row">一年二班</th>
+          <td>陳曉雯</td>
+          <td class="phone">1113</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">23</td>
+          <th scope="row">一年三班</th>
+          <td>朱怡蒨</td>
+          <td class="phone">1105</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">24</td>
+          <th scope="row">二年一班</th>
+          <td>郭玟琪</td>
+          <td class="phone">1112</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">25</td>
+          <th scope="row">二年二班</th>
+          <td>朱奕潔</td>
+          <td class="phone">1111</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">26</td>
+          <th scope="row">三年一班</th>
+          <td>蔡莉莉</td>
+          <td class="phone">3202</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">27</td>
+          <th scope="row">三年二班</th>
+          <td>林素玉</td>
+          <td class="phone">3203</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">28</td>
+          <th scope="row">三年美術班</th>
+          <td>楊美珠</td>
+          <td class="phone">3204</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">29</td>
+          <th scope="row">四年一班</th>
+          <td>王玉薰</td>
+          <td class="phone">3307</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">30</td>
+          <th scope="row">四年二班</th>
+          <td>劉又嘉</td>
+          <td class="phone">3309</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">31</td>
+          <th scope="row">四年美術班</th>
+          <td>陳淑真</td>
+          <td class="phone">3308</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">32</td>
+          <th scope="row">五年一班</th>
+          <td>吳佳音</td>
+          <td class="phone">3302</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">33</td>
+          <th scope="row">五年二班</th>
+          <td>呂凱勝</td>
+          <td class="phone">3303</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">34</td>
+          <th scope="row">五年美術班</th>
+          <td>呂若琪</td>
+          <td class="phone">3301</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">35</td>
+          <th scope="row">六年一班</th>
+          <td>吳淑芬</td>
+          <td class="phone">1307</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">36</td>
+          <th scope="row">六年二班</th>
+          <td>林啓智</td>
+          <td class="phone">1305</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">37</td>
+          <th scope="row">六年美術班</th>
+          <td>葉懿玲</td>
+          <td class="phone">1306</td>
+        </tr>
+      </tbody>
+      <tbody data-group="3">
+        <tr class="section"><th scope="rowgroup" colspan="4">幼兒園</th></tr>
+        <tr class="entry">
+          <td class="number">38</td>
+          <th scope="row">幼兒園主任</th>
+          <td>陳玉情</td>
+          <td class="phone">3107</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">39</td>
+          <th scope="row">幼一班</th>
+          <td>李慧姿</td>
+          <td class="phone">3107</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">40</td>
+          <th scope="row">幼二班</th>
+          <td>陳淑芬</td>
+          <td class="phone">3108</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">41</td>
+          <th scope="row">幼二班</th>
+          <td>郭利芝</td>
+          <td class="phone">3108</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">42</td>
+          <th scope="row">幼三班</th>
+          <td>顏玉婷</td>
+          <td class="phone">3102</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">43</td>
+          <th scope="row">幼三班</th>
+          <td>魏心姵</td>
+          <td class="phone">3103</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">44</td>
+          <th scope="row">教保員</th>
+          <td>劉繕婕</td>
+          <td class="phone">3107</td>
+        </tr>
+      </tbody>
+      <tbody data-group="4">
+        <tr class="section"><th scope="rowgroup" colspan="4">教師與校務支援</th></tr>
+        <tr class="entry">
+          <td class="number">45</td>
+          <th scope="row">健康中心</th>
+          <td>辛蕙芸</td>
+          <td class="phone">1109</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">46</td>
+          <th scope="row">專輔教師</th>
+          <td>林秀慧</td>
+          <td class="phone">1208</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">47</td>
+          <th scope="row">特教老師</th>
+          <td>蔡依玲</td>
+          <td class="phone">1207</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">48</td>
+          <th scope="row">科任老師</th>
+          <td>黃可珍</td>
+          <td class="phone">1304</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">49</td>
+          <th scope="row">科任老師</th>
+          <td>劉虹麟</td>
+          <td class="phone">3306</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">50</td>
+          <th scope="row">科任老師</th>
+          <td>呂佳樺</td>
+          <td class="phone">1104</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">51</td>
+          <th scope="row">科任老師</th>
+          <td>徐吉龍</td>
+          <td class="phone">3304</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">52</td>
+          <th scope="row">科任老師</th>
+          <td>洪南揚</td>
+          <td class="phone">2204</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">53</td>
+          <th scope="row">午餐主辦</th>
+          <td>黃玉伶</td>
+          <td class="phone">1132</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">54</td>
+          <th scope="row">工友</th>
+          <td>王秀秋</td>
+          <td class="phone">1152</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">55</td>
+          <th scope="row">臨時人員</th>
+          <td>吳玉壺</td>
+          <td class="phone">1152</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">56</td>
+          <th scope="row">臨時人員</th>
+          <td>秦正儀</td>
+          <td class="phone">1152</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">57</td>
+          <th scope="row">廚房</th>
+          <td>陳淑萍等</td>
+          <td class="phone">3000</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">58</td>
+          <th scope="row">幼廚房</th>
+          <td>陳淑美</td>
+          <td class="phone">3001</td>
+        </tr>
+      </tbody>
+      <tbody data-group="5">
+        <tr class="section"><th scope="rowgroup" colspan="4">教室與場館</th></tr>
+        <tr class="entry">
+          <td class="number">59</td>
+          <th scope="row">體育館</th>
+          <td></td>
+          <td class="phone">1001</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">60</td>
+          <th scope="row">視聽室</th>
+          <td></td>
+          <td class="phone">1002</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">61</td>
+          <th scope="row">超能教室</th>
+          <td></td>
+          <td class="phone">1100</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">62</td>
+          <th scope="row">高年級英語教室</th>
+          <td></td>
+          <td class="phone">1104</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">63</td>
+          <th scope="row">播音室</th>
+          <td></td>
+          <td class="phone">1107</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">64</td>
+          <th scope="row">健康中心</th>
+          <td></td>
+          <td class="phone">1109</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">65</td>
+          <th scope="row">低年級教師研究室</th>
+          <td></td>
+          <td class="phone">1110</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">66</td>
+          <th scope="row">多功能教室（靜思書軒）</th>
+          <td></td>
+          <td class="phone">1201</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">67</td>
+          <th scope="row">親師懇談室</th>
+          <td></td>
+          <td class="phone">1205</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">68</td>
+          <th scope="row">電腦教室</th>
+          <td></td>
+          <td class="phone">1209</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">69</td>
+          <th scope="row">中年級社會教室</th>
+          <td></td>
+          <td class="phone">1210</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">70</td>
+          <th scope="row">桌球室</th>
+          <td></td>
+          <td class="phone">1211</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">71</td>
+          <th scope="row">表藝教室</th>
+          <td></td>
+          <td class="phone">1301</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">72</td>
+          <th scope="row">玉山圖書館</th>
+          <td></td>
+          <td class="phone">1302</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">73</td>
+          <th scope="row">低年級英語教室</th>
+          <td></td>
+          <td class="phone">1304</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">74</td>
+          <th scope="row">彩畫教室（微笑廣場）</th>
+          <td></td>
+          <td class="phone">2001</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">75</td>
+          <th scope="row">國畫教室</th>
+          <td></td>
+          <td class="phone">2101</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">76</td>
+          <th scope="row">陶藝教室</th>
+          <td></td>
+          <td class="phone">2102</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">77</td>
+          <th scope="row">版畫教室</th>
+          <td></td>
+          <td class="phone">2103</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">78</td>
+          <th scope="row">設計教室</th>
+          <td></td>
+          <td class="phone">2104</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">79</td>
+          <th scope="row">課後照顧班教室（低年級A）</th>
+          <td></td>
+          <td class="phone">3206</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">80</td>
+          <th scope="row">課後照顧班教室（低年級B）</th>
+          <td></td>
+          <td class="phone">2201</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">81</td>
+          <th scope="row">課後照顧班教室（低年級C）</th>
+          <td></td>
+          <td class="phone">2202</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">82</td>
+          <th scope="row">課後照顧班教室（中年級）</th>
+          <td></td>
+          <td class="phone">3207</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">83</td>
+          <th scope="row">課後照顧班教室（中高年級）</th>
+          <td></td>
+          <td class="phone">2203</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">84</td>
+          <th scope="row">中年級自然教室</th>
+          <td></td>
+          <td class="phone">2203</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">85</td>
+          <th scope="row">高年級自然教室</th>
+          <td></td>
+          <td class="phone">2204</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">86</td>
+          <th scope="row">童真藝廊</th>
+          <td></td>
+          <td class="phone">2301</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">87</td>
+          <th scope="row">展品準備室</th>
+          <td></td>
+          <td class="phone">2302</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">88</td>
+          <th scope="row">智造教室</th>
+          <td></td>
+          <td class="phone">2303</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">89</td>
+          <th scope="row">美術班辦公室</th>
+          <td></td>
+          <td class="phone">3101</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">90</td>
+          <th scope="row">律動教室（幼兒園）</th>
+          <td></td>
+          <td class="phone">3106</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">91</td>
+          <th scope="row">幼兒園教師研究室</th>
+          <td></td>
+          <td class="phone">3180</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">92</td>
+          <th scope="row">音樂教室</th>
+          <td></td>
+          <td class="phone">3206</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">93</td>
+          <th scope="row">國樂分組練習教室</th>
+          <td></td>
+          <td class="phone">3208</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">94</td>
+          <th scope="row">國樂合奏教室</th>
+          <td></td>
+          <td class="phone">3209</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">95</td>
+          <th scope="row">中年級教師研究室</th>
+          <td></td>
+          <td class="phone">3280</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">96</td>
+          <th scope="row">普通班美術教室</th>
+          <td></td>
+          <td class="phone">3304</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">97</td>
+          <th scope="row">中年級英語教室</th>
+          <td></td>
+          <td class="phone">3306</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">98</td>
+          <th scope="row">教材研究室</th>
+          <td></td>
+          <td class="phone">3310</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">99</td>
+          <th scope="row">高年級教師研究室</th>
+          <td></td>
+          <td class="phone">3380</td>
+        </tr>
+      </tbody>
+      <tbody data-group="6">
+        <tr class="section"><th scope="rowgroup" colspan="4">總機與傳真</th></tr>
+        <tr class="entry">
+          <td class="number">100</td>
+          <th scope="row">學校傳真</th>
+          <td></td>
+          <td class="phone">9277485</td>
+        </tr>
+        <tr class="entry">
+          <td class="number">101</td>
+          <th scope="row">學校總機</th>
+          <td></td>
+          <td class="phone">9272758</td>
+        </tr>
+      </tbody>
+    </table>
+    <p id="empty" class="empty" hidden>找不到符合的分機或人員。</p>
+    <footer>資料版本 <time datetime="2026-09-16">115 年 9 月 16 日</time></footer>
+  </main>
+  <script>
+    (() => {
+      const directory = document.getElementById('directory');
+      const query = document.getElementById('query');
+      const category = document.getElementById('category');
+      const result = document.getElementById('result');
+      const empty = document.getElementById('empty');
+      const normalize = (value) => value.normalize('NFKC').toLowerCase();
+      const groups = Array.from(directory.tBodies, (body) => ({
+        body,
+        entries: Array.from(body.querySelectorAll('.entry'), (row) => ({
+          row,
+          text: normalize(Array.from(row.cells).slice(1).map((cell) => cell.textContent).join(' ')),
+        })),
+      }));
+
+      function filter() {
+        const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+        let matches = 0;
+        for (const { body, entries } of groups) {
+          const groupMatches = !category.value || body.dataset.group === category.value;
+          let count = 0;
+          for (const { row, text } of entries) {
+            const show = groupMatches && terms.every((term) => text.includes(term));
+            row.hidden = !show;
+            count += Number(show);
+          }
+          body.hidden = count === 0;
+          matches += count;
+        }
+        directory.hidden = matches === 0;
+        empty.hidden = matches !== 0;
+        result.textContent = `共 ${matches} 筆`;
+      }
+
+      query.addEventListener('input', filter);
+      category.addEventListener('change', filter);
+      filter();
+      document.getElementById('filters').hidden = false;
+    })();
+  </script>
+</body>
+</html>
